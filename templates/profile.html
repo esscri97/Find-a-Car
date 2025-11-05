@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Mi perfil{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:720px">
+  <h2 class="mt-4 mb-3">Mi perfil</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="alert alert-info">
+        {% for msg in messages %}
+          <div>{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ user.username }}</h5>
+      <p class="card-text"><strong>Nombre:</strong> {{ user.username }}</p>
+      <p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
+      <a class="btn btn-outline-primary" href="{{ url_for('change_password') }}">Cambiar contraseña</a>
+    </div>
+  </div>
+
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Volver al listado</a>
+</div>
+{% endblock %}

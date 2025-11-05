@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Registrarse — Find a Car{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-3">Crear cuenta</h4>
+
+        {% if errors %}
+          <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+              {% for e in errors %}
+                <li>{{ e }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          <div class="mb-3">
+            <label for="username" class="form-label">Usuario</label>
+            <input id="username" name="username" class="form-control" type="text" required value="{{ form_data.username if form_data.username is defined else '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" class="form-control" type="email" required value="{{ form_data.email if form_data.email is defined else '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input id="password" name="password" class="form-control" type="password" required>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-primary" type="submit">Registrarse</button>
+            <small>¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Find a Car - MVP{% endblock %}
+
+{% block content %}
+  <!-- formulario de filtros (completo) -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-2">
+        <div class="col-md-2">
+          <label class="form-label">Precio min (€)</label>
+          <input name="min_price" type="number" step="1" class="form-control" value="{{ params.get('min_price','') }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Precio max (€)</label>
+          <input name="max_price" type="number" step="1" class="form-control" value="{{ params.get('max_price','') }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Km max</label>
+          <input name="km_max" type="number" step="1" class="form-control" value="{{ params.get('km_max','') }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Año min</label>
+          <input name="year_min" type="number" step="1" class="form-control" value="{{ params.get('year_min','') }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Combustible</label>
+          <select name="combustible" class="form-select">
+            <option value="">Cualquiera</option>
+            {% for c in combustibles %}
+              <option value="{{ c }}" {% if params.get('combustible')==c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Marca</label>
+          <input name="marca" list="lista_marcas" class="form-control" value="{{ params.get('marca','') }}">
+          <datalist id="lista_marcas">
+            {% for m in marcas %}
+              <option value="{{ m }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+
+        <div class="col-md-3 mt-2">
+          <label class="form-label">Ordenar por</label>
+          <select name="sort_by" class="form-select">
+            <option value="Precio" {% if params.get('sort_by','Precio')=='Precio' %}selected{% endif %}>Precio asc.</option>
+            <option value="Precio_desc" {% if params.get('sort_by')=='Precio_desc' %}selected{% endif %}>Precio desc.</option>
+          </select>
+        </div>
+
+        <div class="col-12 mt-3">
+          <button class="btn btn-primary">Buscar</button>
+          <a href="/" class="btn btn-secondary ms-2">Reset</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if results is not none %}
+    <h5>Resultados ({{ results|length }})</h5>
+    <div class="row">
+      {% for car in results %}
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ car.Nombre }}</h5>
+              <h6 class="card-subtitle mb-2 text-muted">{{ car.Modelo }}</h6>
+              <p class="card-text small">
+                <strong>Precio:</strong> €{{ "{:,.0f}".format(car.Precio) if car.Precio else "N/D" }}<br>
+                <strong>Kms:</strong> {{ car.Kilómetros if car.Kilómetros else "N/D" }}<br>
+                <strong>Año:</strong> {{ car.Año if car.Año else "N/D" }}<br>
+                <strong>Combustible:</strong> {{ car.Combustible }}<br>
+                <strong>Transmisión:</strong> {{ car.Transmisión }}<br>
+              </p>
+            </div>
+            <div class="card-footer text-end">
+              <a href="{{ url_for('car_detail', idx=car['index']) }}" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">Introduce filtros y pulsa Buscar para ver resultados.</p>
+  {% endif %}
+{% endblock %}
